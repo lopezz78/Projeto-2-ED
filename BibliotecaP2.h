@@ -52,63 +52,68 @@ typedef struct No_Hash
 
 NoArv* remover_aux(NoArv *pai, int id)
 {
-    if (pai == NULL)
+    if(pai == NULL)
     {
         printf("\nNao encontrado na arvore");
     }
     else
     {
-        if (id > pai->Id_Incidente)
+        if(id > pai->Id_Incidente)
         {
             pai->dir = remover_aux(pai->dir, id);
         }
-        else if (id < pai->Id_Incidente)
-        {
-            pai->esq = remover_aux(pai->esq, id);
-        }
         else
         {
-            // Encontrou o nó
-
-            if (pai->dir == NULL && pai->esq == NULL)
+            if(id < pai->Id_Incidente)
             {
-                // CASO 1: nó folha
-
-                free(pai);
-                pai = NULL;
-            }
-            else if (pai->esq == NULL)
-            {
-                // CASO 2: somente filho direito
-
-                NoArv *aux = pai;
-                pai = pai->dir;
-                free(aux);
-            }
-            else if (pai->dir == NULL)
-            {
-                // CASO 2: somente filho esquerdo
-
-                NoArv *aux = pai;
-                pai = pai->esq;
-                free(aux);
+                pai->esq = remover_aux(pai->esq, id);
             }
             else
             {
-                // CASO 3: dois filhos
+                // Encontrou o no
 
-                NoArv *aux = pai->esq;
-
-                while (aux->dir != NULL)
+                // CASO 1: no folha
+                if(pai->dir == NULL && pai->esq == NULL)
                 {
-                    aux = aux->dir;
+                    free(pai);
+                    pai = NULL;
                 }
+                else
+                {
+                    // CASO 2: somente filho direito
+                    if(pai->esq == NULL)
+                    {
+                        NoArv *aux = pai;
+                        pai = pai->dir;
+                        free(aux);
+                    }
+                    else
+                    {
+                        // CASO 2: somente filho esquerdo
+                        if(pai->dir == NULL)
+                        {
+                            NoArv *aux = pai;
+                            pai = pai->esq;
+                            free(aux);
+                        }
+                        else
+                        {
+                            // CASO 3: dois filhos
+                            NoArv *aux = pai->esq;
 
-                pai->Id_Incidente = aux->Id_Incidente;
-                pai->codigoEquipamento = aux->codigoEquipamento;
-                pai->gravidade = aux->gravidade;
+                            while(aux->dir != NULL)
+                            {
+                                aux = aux->dir;
+                            }
 
-                pai->esq = remover_aux(pai->esq, aux->Id_Incidente);
+                            pai->Id_Incidente = aux->Id_Incidente;
+                            pai->codigoEquipamento = aux->codigoEquipamento;
+                            pai->gravidade = aux->gravidade;
+
+                            pai->esq = remover_aux(pai->esq, aux->Id_Incidente);
+                        }
+                    }
+                }
             }
         }
     }
