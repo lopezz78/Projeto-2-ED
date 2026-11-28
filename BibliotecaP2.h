@@ -443,35 +443,38 @@ void RegistrarIncidente(Arv *Arvore, NoH *Vetor[],
     {
         printf("\nEquipamento nao encontrado!");
     }
-    else if(PesquisarIncidente(Arvore, id_incidente) != NULL)
+    else 
     {
-        printf("\nIncidente ja cadastrado!");
-    }
-    else
-    {
-        insereArvore(Arvore, cod_equipamento,
-                     id_incidente, gravidade);
-
         if(PesquisarIncidente(Arvore, id_incidente) != NULL)
         {
-            lista = guardaIncidente(equip, id_incidente);
-
-            if(lista != NULL)
-            {
-                equip->inc = lista;
-
-                printf("\nIncidente cadastrado com sucesso!");
-            }
-            else
-            {
-                Arvore->raiz = remover_aux(Arvore->raiz, id_incidente);
-
-                printf("\nErro ao associar incidente!");
-            }
+            printf("\nIncidente ja cadastrado!");
         }
         else
         {
-            printf("\nErro ao inserir incidente!");
+            insereArvore(Arvore, cod_equipamento,
+                        id_incidente, gravidade);
+
+            if(PesquisarIncidente(Arvore, id_incidente) != NULL)
+            {
+                lista = guardaIncidente(equip, id_incidente);
+
+                if(lista != NULL)
+                {
+                    equip->inc = lista;
+
+                    printf("\nIncidente cadastrado com sucesso!");
+                }
+                else
+                {
+                    Arvore->raiz = remover_aux(Arvore->raiz, id_incidente);
+
+                    printf("\nErro ao associar incidente!");
+                }
+            }
+            else
+            {
+                printf("\nErro ao inserir incidente!");
+            }
         }
     }
 }
