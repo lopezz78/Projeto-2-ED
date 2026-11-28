@@ -380,10 +380,7 @@ NoH* procura_equipamento_Hash(NoH* Vetor[], int cod_equipamento){
     pos = cod_equipamento % M;
 
     if(Vetor[pos] == NULL){
-
-        printf("Equipamento não encontrado!");
         return NULL;
-
     }
 
     NoH* aux = Vetor[pos];
@@ -396,7 +393,18 @@ NoH* procura_equipamento_Hash(NoH* Vetor[], int cod_equipamento){
     return aux;
 
 }
+void LiberarListaIncidentes(guarda *inicio)
+{
+    guarda *aux;
 
+    while(inicio != NULL)
+    {
+        aux = inicio;
+        inicio = inicio->prox;
+
+        free(aux);
+    }
+}
 void remover_incidentes(NoH *equipamento, Arv *arvore)
 {
     guarda *atual = equipamento->inc;
@@ -574,18 +582,7 @@ Arv* LiberarArvore(Arv *Arvore)
 
     return NULL;
 }
-void LiberarListaIncidentes(guarda *inicio)
-{
-    guarda *aux;
 
-    while(inicio != NULL)
-    {
-        aux = inicio;
-        inicio = inicio->prox;
-
-        free(aux);
-    }
-}
 void LiberarHash(NoH *Vetor[])
 {
     int i;
