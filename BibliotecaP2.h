@@ -391,13 +391,43 @@ NoH* procura_equipamento_Hash(NoH* Vetor[], int cod_equipamento){
 
 }
 
-void remover_incidentes(NoH* Equipamento){
+void remover_incidentes(NoH *equipamento, Arv *arvore)
+{
+    guarda *atual = equipamento->inc;
 
-    while(aux->inc->prox != NULL)
+    while (atual != NULL)
     {
-
+        remover(arvore, atual->Id_Incidente);
+        atual = atual->prox;
     }
 
+    equipamento->inc = NULL;
+}
+
+void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento)
+{
+    int pos = equipamento->Id % M;
+
+    if (Vetor[pos] == equipamento)
+    {
+        // O equipamento é o primeiro da lista.
+        Vetor[pos] = equipamento->prox;
+    }
+    else
+    {
+        NoH *anterior = Vetor[pos];
+
+        while (anterior->prox != equipamento)
+        {
+            anterior = anterior->prox;
+        }
+
+        // Liga o anterior ao próximo do equipamento removido.
+        anterior->prox = equipamento->prox;
+    }
+
+    free(equipamento);
+}
     
 void RegistrarIncidente(Arv *Arvore, NoH *Vetor[],
                        int cod_equipamento, int id_incidente,
