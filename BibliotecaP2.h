@@ -144,7 +144,7 @@ void ImprimirCrescente(NoArv *pai)
 }//ImprimirCrescente(Arvore->raiz);
 
 //Impressao solicitacao
-No Arv* PesquisarIncidente(Arv *Arvore, int num)
+NoArv* PesquisarIncidente(Arv *Arvore, int num)
 {
     NoArv *Pai;
     int flag;
@@ -192,7 +192,7 @@ No Arv* PesquisarIncidente(Arv *Arvore, int num)
 
     if (flag == 1)
     {
-        return pai;
+        return Pai;
     }
     else
     {
@@ -207,10 +207,10 @@ guarda* guardaIncidente(NoH* equip,int Id_inc)
     guarda* novo = (guarda*)malloc(sizeof(guarda));
     if(novo == NULL)
     {
-        return equip->inc;
+        return NULL;
     }
     novo->Id_Incidente = Id_inc;
-    novo->prox = NULL'
+    novo->prox = NULL;
 
     if(aux == NULL)
     {
@@ -358,8 +358,9 @@ NoArv* aux_insere_arvore(NoArv *no, int cod_equipamento, int id_inc, int gravida
                     free(novo); // se chegou aqui, significa que o num é igual a outro valor da árvore
                 }               // portanto não será adicionado!
             }
-            return no;
+            
         }
+    return no;
 
 }
 void insereArvore(Arv *Arvore, int cod_equipamento, int id_incidente, int gravidade)
@@ -400,7 +401,7 @@ void remover_incidentes(NoH *equipamento, Arv *arvore)
         remover(arvore, atual->Id_Incidente);
         atual = atual->prox;
     }
-
+     LiberarListaIncidentes(equipamento->inc);
     equipamento->inc = NULL;
 }
 
@@ -596,6 +597,70 @@ void LiberarHash(NoH *Vetor[])
         }
     }
 }
+int DesassociarIncidente(NoH *equipamento, int id)
+{
+    guarda *atual = equipamento->inc;
+    guarda *anterior = NULL;
+
+    while(atual != NULL && atual->Id_Incidente != id)
+    {
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    if(atual == NULL)
+    {
+        return 0;
+    }
+
+    if(anterior == NULL)
+    {
+        equipamento->inc = atual->prox;
+    }
+    else
+    {
+        anterior->prox = atual->prox;
+    }
+
+    free(atual);
+
+    return 1;
+}
+void ExcluirIncidente(Arv *Arvore, NoH *Vetor[], int id)
+{
+    NoArv *incidente;
+    NoH *equipamento;
+
+    incidente = PesquisarIncidente(Arvore, id);
+
+    if(incidente == NULL)
+    {
+        printf("\nIncidente nao encontrado!");
+    }
+    else
+    {
+        equipamento = procura_equipamento_Hash(Vetor, incidente->codigoEquipamento);
+
+        if(equipamento == NULL)
+        {
+            printf("\nEquipamento nao encontrado!");
+        }
+        else
+        {
+            if(DesassociarIncidente(equipamento, id) == 1)
+            {
+                remover(Arvore, id);
+
+                printf("\nIncidente removido com sucesso!");
+            }
+            else
+            {
+                printf("\nIncidente nao associado ao equipamento!");
+            }
+        }
+    }
+}
+
 /*
     Criar noArvore
     Adicionar pelo Id
