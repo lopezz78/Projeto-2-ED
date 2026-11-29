@@ -206,9 +206,9 @@ NoArv* PesquisarIncidente(Arv *Arvore, int num)
 }
 
 
-guarda* guardaIncidente(NoH* equip,int Id_inc)
+guarda* guardaIncidente(guarda* incidente,int Id_inc)
 {
-    guarda* aux = equip->inc;
+    guarda* aux = incidente;
     guarda* novo = (guarda*)malloc(sizeof(guarda));
     if(novo == NULL)
     {
@@ -226,7 +226,7 @@ guarda* guardaIncidente(NoH* equip,int Id_inc)
         aux = aux->prox;
     }
     aux->prox = novo;
-    return equip->inc;
+    return incidente;
 }
 
 /*
@@ -418,7 +418,7 @@ void remover_incidentes(NoH *equipamento, Arv *arvore)
     equipamento->inc = NULL;
 }
 
-void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento)
+void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento, Arv *arvore)
 {
     int pos = equipamento->Id % M;
 
@@ -439,7 +439,7 @@ void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento)
         // Liga o anterior ao próximo do equipamento removido.
         anterior->prox = equipamento->prox;
     }
-    
+
     remover_incidentes(equipamento, arvore);
     free(equipamento);
 }
@@ -470,7 +470,7 @@ void RegistrarIncidente(Arv *Arvore, NoH *Vetor[],
 
             if(PesquisarIncidente(Arvore, id_incidente) != NULL)
             {
-                lista = guardaIncidente(equip, id_incidente);
+                lista = guardaIncidente(equip->inc, id_incidente);
 
                 if(lista != NULL)
                 {
