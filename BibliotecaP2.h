@@ -439,7 +439,8 @@ void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento)
         // Liga o anterior ao próximo do equipamento removido.
         anterior->prox = equipamento->prox;
     }
-
+    
+    remover_incidentes(equipamento, arvore);
     free(equipamento);
 }
     
