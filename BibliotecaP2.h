@@ -4,17 +4,6 @@
 #define M 37
 
 
-/*
-
-O que adicionar ao arquivo para funcionamento da árvore:
-
-- Inserir +
-- Verificar se existe elemento( busca )
-- Criar
-- Verificar se está vaiza
-- Imprimir
-- Liberar
-*/
 typedef struct NoArvore
 {
     int Id_Incidente;
@@ -70,9 +59,6 @@ NoArv* remover_aux(NoArv *pai, int id)
             }
             else
             {
-                // Encontrou o no
-
-                // CASO 1: no folha
                 if(pai->dir == NULL && pai->esq == NULL)
                 {
                     free(pai);
@@ -80,7 +66,6 @@ NoArv* remover_aux(NoArv *pai, int id)
                 }
                 else
                 {
-                    // CASO 2: somente filho direito
                     if(pai->esq == NULL)
                     {
                         NoArv *aux = pai;
@@ -89,7 +74,6 @@ NoArv* remover_aux(NoArv *pai, int id)
                     }
                     else
                     {
-                        // CASO 2: somente filho esquerdo
                         if(pai->dir == NULL)
                         {
                             NoArv *aux = pai;
@@ -98,7 +82,6 @@ NoArv* remover_aux(NoArv *pai, int id)
                         }
                         else
                         {
-                            // CASO 3: dois filhos
                             NoArv *aux = pai->esq;
 
                             while(aux->dir != NULL)
@@ -133,7 +116,7 @@ Arv* remover(Arv *RAIZ, int num)
 
     return RAIZ;
 }
-// funcao impressao IN order esquerda->pai->direita
+
 void ImprimirCrescente(NoArv *pai)
 {
     if (pai != NULL)
@@ -146,9 +129,8 @@ void ImprimirCrescente(NoArv *pai)
 
         ImprimirCrescente(pai->dir);
     }
-}//ImprimirCrescente(Arvore->raiz);
+}
 
-//Impressao solicitacao
 NoArv* PesquisarIncidente(Arv *Arvore, int num)
 {
     NoArv *Pai;
@@ -205,7 +187,6 @@ NoArv* PesquisarIncidente(Arv *Arvore, int num)
     }
 }
 
-
 guarda* guardaIncidente(guarda* incidente,int Id_inc)
 {
     guarda* aux = incidente;
@@ -229,13 +210,6 @@ guarda* guardaIncidente(guarda* incidente,int Id_inc)
     return incidente;
 }
 
-/*
-
-Hash:
-- inserção
-- remoção
-
-*/
 NoH* auxinsercaoHash(NoH* Vetor[], int Id, char Nome_equi[], int pos){
 
 
@@ -292,7 +266,6 @@ Arv* Criar_arvore(){
 
 }
 
-
 int ver_vazia(Arv *base){
 
     if(base == NULL || base->raiz == NULL)
@@ -303,7 +276,6 @@ int ver_vazia(Arv *base){
     return 0;
 
 }
-
 
 NoArv* aux_insere_arvore(NoArv *no, int cod_equipamento, int id_inc, int gravidade)
 {
@@ -360,14 +332,15 @@ NoArv* aux_insere_arvore(NoArv *no, int cod_equipamento, int id_inc, int gravida
                 else
                 {
                     flag = 1;
-                    free(novo); // se chegou aqui, significa que o num é igual a outro valor da árvore
-                }               // portanto não será adicionado!
+                    free(novo); 
+                }               
             }
             
         }
     return no;
 
 }
+
 void insereArvore(Arv *Arvore, int cod_equipamento, int id_incidente, int gravidade)
 {
     Arvore->raiz = aux_insere_arvore(Arvore->raiz, cod_equipamento, id_incidente, gravidade);
@@ -393,6 +366,7 @@ NoH* procura_equipamento_Hash(NoH* Vetor[], int cod_equipamento){
     return aux;
 
 }
+
 void LiberarListaIncidentes(guarda *inicio)
 {
     guarda *aux;
@@ -405,6 +379,7 @@ void LiberarListaIncidentes(guarda *inicio)
         free(aux);
     }
 }
+
 void remover_incidentes(NoH *equipamento, Arv *arvore)
 {
     guarda *atual = equipamento->inc;
@@ -424,7 +399,6 @@ void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento, Arv *arvore)
 
     if (Vetor[pos] == equipamento)
     {
-        // O equipamento é o primeiro da lista.
         Vetor[pos] = equipamento->prox;
     }
     else
@@ -435,8 +409,6 @@ void remover_equipamento_Hash(NoH *Vetor[], NoH *equipamento, Arv *arvore)
         {
             anterior = anterior->prox;
         }
-
-        // Liga o anterior ao próximo do equipamento removido.
         anterior->prox = equipamento->prox;
     }
 
@@ -530,6 +502,7 @@ void ConsultarEquipamento(Arv *Arvore, NoH *Vetor[], int codigo)
         }
     }
 }
+
 void ConsultarIncidente(Arv *Arvore, NoH *Vetor[], int id)
 {
     NoArv *incidente;
@@ -559,7 +532,7 @@ void ConsultarIncidente(Arv *Arvore, NoH *Vetor[], int id)
         }
     }
 }
-//Usa a ordem Pos order pra liberar
+
 void aux_libera_arvore(NoArv *Pai)
 {
     if(Pai != NULL)
@@ -570,6 +543,7 @@ void aux_libera_arvore(NoArv *Pai)
         free(Pai);
     }
 }
+
 Arv* LiberarArvore(Arv *Arvore)
 {
     if(Arvore != NULL)
@@ -600,6 +574,7 @@ void LiberarHash(NoH *Vetor[])
         }
     }
 }
+
 int DesassociarIncidente(NoH *equipamento, int id)
 {
     guarda *atual = equipamento->inc;
@@ -629,6 +604,7 @@ int DesassociarIncidente(NoH *equipamento, int id)
 
     return 1;
 }
+
 void ExcluirIncidente(Arv *Arvore, NoH *Vetor[], int id)
 {
     NoArv *incidente;
@@ -663,13 +639,5 @@ void ExcluirIncidente(Arv *Arvore, NoH *Vetor[], int id)
         }
     }
 }
-
-/*
-    Criar noArvore
-    Adicionar pelo Id
-*/
-
-
-
 
 #endif // BIBLIOTECAP2_H_INCLUDED
