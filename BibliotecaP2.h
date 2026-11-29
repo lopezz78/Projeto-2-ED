@@ -332,6 +332,12 @@ NoArv* aux_insere_arvore(NoArv *no, int cod_equipamento, int id_inc, int gravida
         flag = 0;
         while (flag==0)
         {
+            if(Pai->Id_incidente == id_inc)
+            {
+                printf("Id indisponível");
+                return no;
+            }
+            
             if(Pai->Id_Incidente < id_inc)
             {
                 if(Pai->dir == NULL)
