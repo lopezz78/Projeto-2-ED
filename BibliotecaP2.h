@@ -210,10 +210,7 @@ guarda* guardaIncidente(guarda* incidente,int Id_inc)
 {
     guarda* aux = incidente;
     guarda* novo = (guarda*)malloc(sizeof(guarda));
-    if(novo == NULL)
-    {
-        return NULL;
-    }
+    
     novo->Id_Incidente = Id_inc;
     novo->prox = NULL;
 
