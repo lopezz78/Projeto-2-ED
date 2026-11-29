@@ -210,7 +210,10 @@ guarda* guardaIncidente(guarda* incidente,int Id_inc)
 {
     guarda* aux = incidente;
     guarda* novo = (guarda*)malloc(sizeof(guarda));
-    
+    if(novo == NULL)
+    {
+        return NULL;
+    }
     novo->Id_Incidente = Id_inc;
     novo->prox = NULL;
 
@@ -446,7 +449,6 @@ void RegistrarIncidente(Arv *Arvore, NoH *Vetor[],
                        int gravidade)
 {
     NoH *equip;
-    guarda *lista;
 
     equip = procura_equipamento_Hash(Vetor, cod_equipamento);
 
@@ -467,12 +469,10 @@ void RegistrarIncidente(Arv *Arvore, NoH *Vetor[],
 
             if(PesquisarIncidente(Arvore, id_incidente) != NULL)
             {
-                lista = guardaIncidente(equip->inc, id_incidente);
+                equip->inc = guardaIncidente(equip->inc, id_incidente);
 
-                if(lista != NULL)
+                if(equip->inc != NULL)
                 {
-                    equip->inc = lista;
-
                     printf("\nIncidente cadastrado com sucesso!");
                 }
                 else
